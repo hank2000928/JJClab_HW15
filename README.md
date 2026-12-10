@@ -1,1 +1,41 @@
 # JJClab_HW15
+參考筆記: https://github.com/wsunccake/sle15_notes/blob/master/content/ch4.md
+
+--------------------------------------
+
+# 4-8. Apache：Web Client／Server 架設
+
+## 安裝套件並以YaST開啟HTTP Server
+
+<img width="787" height="87" alt="image" src="https://github.com/user-attachments/assets/9d0451ea-c7b7-44b3-bbbf-5a6f7e3b61dc" />
+
+## Open Port in Firewall 先不勾選，稍後用限制來源網段的防火牆規則進行設定。
+
+<img width="790" height="705" alt="image" src="https://github.com/user-attachments/assets/8b2a8baa-1001-43b6-a4f0-9eb96984f417" />
+<img width="791" height="701" alt="image" src="https://github.com/user-attachments/assets/0c427657-c84f-4b7b-b256-34483c297111" />
+<img width="792" height="701" alt="image" src="https://github.com/user-attachments/assets/54054f67-19a1-4b8f-8c8c-b9ff9fa202b1" />
+<img width="793" height="183" alt="image" src="https://github.com/user-attachments/assets/53bf5dfe-fab1-4887-bec0-7442c64d3fbd" />
+
+## 建立測試網頁
+
+<img width="786" height="69" alt="image" src="https://github.com/user-attachments/assets/f4e3157f-e580-4eff-bb91-699021353e98" />
+
+## Client 驗證
+
+<img width="741" height="235" alt="image" src="https://github.com/user-attachments/assets/c87b9724-3513-44ac-9e94-07272512f1fa" />
+
+### 以瀏覽器驗證
+
+<img width="956" height="196" alt="image" src="https://github.com/user-attachments/assets/db6b6a89-141d-45fe-9f0a-d93229242278" />
+
+
+# 概念題整理
+
+| 小題 | 問題 | 作答 |
+|---|---|---|
+| 8-1-1 | 為何修改設定後要先執行 apachectl configtest？ | 檢查Apache設定檔是否有語法錯誤或無效指令，確認OK後重新載入，避免設定錯誤導致服務無法啟動。 |
+| 8-1-2 | apache2-prefork 是什麼？httpd.conf 與 conf.d／vhosts 的關係？ | apache2-prefork是使用多個子行程處理請求的Apache 多行程處理模組（MPM）；httpd.conf是主要設定檔，conf.d存放額外設定，vhosts.d存放虛擬主機設定，透過Include載入。 |
+| 8-1-3 | 為何防火牆常要同時考慮 HTTP 80 與 HTTPS 443？ | HTTP 使用 TCP 80，通常不加密；HTTPS使用TCP 443，透過TLS保護傳輸。網站提供哪種服務，就必須放行對應連接埠；若僅使用HTTP，不必開放443。 |
+| 11-1-1 | TFTP 與 FTP／SFTP 的安全差異 | TFTP 使用 UDP，無登入驗證及加密；FTP 使用 TCP，支援帳號登入但一般 FTP 仍為明文傳輸；SFTP 使用 SSH，具備加密、身分驗證及完整性保護。 |
+| 11-1-2 | 目錄權限與 tftp 使用者不正確時，常見症狀是什麼？ | Client 可能出現 Access violation、Permission denied、File not found 或傳輸失敗；原因包括服務帳號缺乏檔案讀取權限、目錄無法進入，或 TFTP 根目錄設定錯誤。 |
+| 11-1-3 | TFTP 在 PXE 鏈裡負責傳送什麼？ | TFTP 傳送 PXE Bootloader、相關設定檔，以及可能需要的 Kernel 與 initrd；DHCP 提供位址與啟動資訊，HTTP／NFS 可提供後續安裝媒體。 |
