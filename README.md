@@ -49,6 +49,24 @@
 
 <img width="785" height="196" alt="image" src="https://github.com/user-attachments/assets/1272fec3-477a-4fe6-840f-82de39782283" />
 
+-------------------------------------------------------------
+
+# 練習 10. TELNET：對照學習（隔離網）
+
+## 啟動 TELNET Server
+
+<img width="794" height="395" alt="image" src="https://github.com/user-attachments/assets/c2964c41-728c-44bb-a9b9-e32e65462643" />
+
+### 其中，telnet@.service 的 static 並非異常，而是表示該服務由 Socket 觸發，不需要單獨設定開機啟動。
+
+## 設定 Server 防火牆
+
+<img width="794" height="699" alt="image" src="https://github.com/user-attachments/assets/50335515-b1d5-45bc-a42c-5e6cc847f43d" />
+<img width="791" height="238" alt="image" src="https://github.com/user-attachments/assets/c3a051d5-3b6b-4f54-a2e9-68b32ff21eb8" />
+
+## Client 安裝 TELNET並驗證
+
+<img width="787" height="249" alt="image" src="https://github.com/user-attachments/assets/28b19654-b6f5-4524-82e6-b690a30b9b13" />
 
 ---------------------------------------------------------------
 
