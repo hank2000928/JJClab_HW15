@@ -19,7 +19,6 @@
 | 項目 | 設定與成果 |
 |---|---|
 | 服務用途 | HTTP 網頁伺服器 |
-| Server | sle15-b |
 | 主要套件 | `apache2` |
 | YaST 管理模組 | `yast http-server` |
 | systemd Unit | `apache2.service` |
@@ -33,7 +32,6 @@
 | 項目 | 設定與成果 |
 |---|---|
 | 服務用途 | 簡易檔案傳輸、PXE 開機 |
-| Server | sle15-b |
 | 主要套件 | `tftp` |
 | YaST 管理模組 | `yast tftp-server` |
 | 啟動方式 | Socket Activation |
@@ -52,7 +50,6 @@
 | 項目 | 設定與成果 |
 |---|---|
 | 服務用途 | 明文遠端終端連線 |
-| Server | sle15-b |
 | Server 套件 | `telnet-server` |
 | Client 套件 | `telnet` |
 | 套件版本 | 1.2-150000.3.6.1 |
@@ -60,7 +57,6 @@
 | 啟動方式 | Socket Activation |
 | 通訊協定 | TCP |
 | Port | 23 |
-| 監聽程序 | systemd（PID 1） |
 | Client 驗證指令 | `telnet 192.168.146.100` |
 | 最終服務狀態 | inactive |
 | 開機自動啟動 | disabled |
