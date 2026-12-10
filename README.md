@@ -67,6 +67,26 @@
 | 最終服務狀態 | inactive |
 | 開機自動啟動 | disabled |
 
+## 練習 12. MUNGE
+
+| 項目 | 設定與成果 |
+|---|---|
+| 服務用途 | HPC 叢集節點間的身分認證 |
+| Server | sle15-b（192.168.146.100） |
+| Client | sle15-a（192.168.146.129） |
+| systemd Unit | munge.service |
+| 雙機服務狀態 | active / enabled |
+| 共享金鑰路徑 | /etc/munge/munge.key |
+| 金鑰大小 | 1024 bytes |
+| 金鑰擁有者 | munge:munge |
+| 金鑰權限 | 400 |
+| SHA256 金鑰比對 | 完全一致 |
+| Unix Socket | /run/munge/munge.socket.2 |
+| Chrony 時間同步 | 正常 |
+| 雙機本機認證 | Success (0) |
+| Server → Client 認證 | Success (0) |
+| Client → Server 認證 | Success (0) |
+
 --------------------------------------
 
 # 練習 8. Apache：Web Client／Server 架設
