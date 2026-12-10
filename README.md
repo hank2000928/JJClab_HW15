@@ -28,6 +28,29 @@
 
 <img width="956" height="196" alt="image" src="https://github.com/user-attachments/assets/db6b6a89-141d-45fe-9f0a-d93229242278" />
 
+-------------------------------------------------------------
+
+# 練習 11. TFTP：開機檔／組態傳送 Client／Server 架設
+
+## 使用 YaST 設定 TFTP
+
+<img width="788" height="703" alt="image" src="https://github.com/user-attachments/assets/de0e5771-2bf4-49e5-beb5-1a462ed0da2e" />
+<img width="789" height="217" alt="image" src="https://github.com/user-attachments/assets/5bef2148-b2f2-4d72-88e0-f822e8d6da53" />
+
+## 建立測試檔案
+
+<img width="791" height="235" alt="image" src="https://github.com/user-attachments/assets/b8c95e62-4d9f-4944-a536-47607f8d4fcb" />
+
+## 設定防火牆
+
+<img width="794" height="142" alt="image" src="https://github.com/user-attachments/assets/711fbb2d-203d-4279-bd0b-28ef85c9c8c1" />
+
+## Client下載測試檔案
+
+<img width="785" height="196" alt="image" src="https://github.com/user-attachments/assets/1272fec3-477a-4fe6-840f-82de39782283" />
+
+
+---------------------------------------------------------------
 
 # 概念題整理
 
