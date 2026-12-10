@@ -11,39 +11,45 @@
 |---|---|---|
 | 作業系統 | SLES 15 | SLES 15 |
 | Hostname | sle15-b | sle15-a |
-| Server IP | 192.168.146.100 | 192.168.146.129 |
+| Server IP | 192.168.146.100 | 192.168.146.129/24 |
 | 網路介面 | eth0 | eth0 |
 
-### 練習 8. Apache：Web Server
+### 練習 8. Apache
 
 | 項目 | 設定與成果 |
-|---|---|
-| 服務用途 | HTTP 網頁伺服器 |
-| 主要套件 | `apache2` |
-| YaST 管理模組 | `yast http-server` |
-| systemd Unit | `apache2.service` |
+| --- | --- |
+| 服務用途 | HTTP Web Server |
+| 主要套件 | apache2 |
+| YaST 模組 | yast http-server |
+| systemd Unit | apache2.service |
+| 服務狀態 | active |
+| 開機自動啟動 | enabled |
 | 通訊協定 | TCP |
-| 預設 Port | 80（HTTP）、443（HTTPS） |
-| 預設 DocumentRoot | `/srv/www/htdocs` |
-| Client 驗證指令 | `curl http://192.168.146.100/` |
+| 防火牆放行 Port | 80 |
+| 防火牆設定方式 | Rich Rule |
+| 允許來源 | 192.168.146.0/24 |
+| Client 驗證指令 | curl http://192.168.146.100/ |
 
-### 練習 11. TFTP：檔案傳輸伺服器
+### 練習 11. TFTP
 
 | 項目 | 設定與成果 |
-|---|---|
+| --- | --- |
 | 服務用途 | 簡易檔案傳輸、PXE 開機 |
-| 主要套件 | `tftp` |
-| YaST 管理模組 | `yast tftp-server` |
+| 主要套件 | tftp |
+| YaST 模組 | yast tftp-server |
+| systemd Unit | tftp.socket、tftp.service |
 | 啟動方式 | Socket Activation |
+| Socket 開機自動啟動 | enabled |
 | 通訊協定 | UDP |
 | 初始請求 Port | 69 |
-| TFTP 根目錄 | `/srv/tftpboot` |
-| 執行程序 | `/usr/sbin/in.tftpd` |
-| 執行使用者 | `tftp` |
-| Connection Tracking Helper | `nf_conntrack_tftp` |
-| Client 驗證指令 | `tftp 192.168.146.100 -c get hostname` |
-| 下載檔案 | `hostname`（8 bytes） |
-| 檔案內容 | `sle15-b` |
+| TFTP 根目錄 | /srv/tftpboot |
+| 執行使用者 | tftp |
+| Server 防火牆設定方式 | Rich Rule |
+| Server 允許來源 | 192.168.146.0/24 |
+| Connection Tracking Helper | nf_conntrack_tftp |
+| Client 驗證指令 | tftp 192.168.146.100 -c get hostname |
+| 下載檔案 | hostname（8 bytes） |
+| 下載內容 | sle15-b |
 
 ### 練習 10. TELNET：遠端登入伺服器
 
