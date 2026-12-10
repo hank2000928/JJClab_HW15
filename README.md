@@ -145,6 +145,34 @@
 
 ## Server 安裝 MUNGE
 
+<img width="789" height="702" alt="image" src="https://github.com/user-attachments/assets/12a127c7-3024-4891-a2d1-a9844e3235a4" />
+<img width="793" height="231" alt="image" src="https://github.com/user-attachments/assets/2eb20ff8-c867-489f-beb9-4606388bfc10" />
+
+## 調整金鑰權限後啟動MUNGE
+
+<img width="796" height="80" alt="image" src="https://github.com/user-attachments/assets/7dd6998e-8a4a-4934-93f7-15cb0f51450e" />
+<img width="798" height="400" alt="image" src="https://github.com/user-attachments/assets/a2e1249e-f882-4950-94ef-385c7275dffb" />
+
+## Server 本機認證測試
+
+<img width="790" height="304" alt="image" src="https://github.com/user-attachments/assets/2653471e-c286-4496-ae91-d44a29341301" />
+
+## Client 共享金鑰設定
+
+<img width="791" height="213" alt="image" src="https://github.com/user-attachments/assets/326793f4-510b-4f8c-b912-5bab869eae77" />
+<img width="780" height="196" alt="image" src="https://github.com/user-attachments/assets/7fe0cbc1-6f06-4e0f-8194-7adb5485b099" />
+<img width="795" height="94" alt="image" src="https://github.com/user-attachments/assets/0ba3a726-8556-43ab-8eac-b1481d386b30" />
+
+### 兩台VM金鑰一致
+
+## 啟動 Client MUNGE
+
+<img width="797" height="624" alt="image" src="https://github.com/user-attachments/assets/1605dc30-87e4-489b-98c9-517aa5428421" />
+
+### 跨機認證驗證
+
+<img width="787" height="267" alt="image" src="https://github.com/user-attachments/assets/11917ba1-5182-4b4a-bc94-b1e30f2e2668" />
+<img width="790" height="289" alt="image" src="https://github.com/user-attachments/assets/69702452-771e-495f-9a9f-d0143c815143" />
 
 
 ---------------------------------------------------------------
