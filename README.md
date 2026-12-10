@@ -3,7 +3,71 @@
 
 --------------------------------------
 
-# 4-8. Apache：Web Client／Server 架設
+# 成果概覽表
+
+## 實驗環境
+
+| 項目 | Server | Client |
+|---|---|---|
+| 作業系統 | SLES 15 | SLES 15 |
+| Hostname | sle15-b | sle15-a |
+| Server IP | 192.168.146.100 | 192.168.146.129 |
+| 網路介面 | eth0 | eth0 |
+
+## 練習 8. Apache：Web Server
+
+| 項目 | 設定與成果 |
+|---|---|
+| 服務用途 | HTTP 網頁伺服器 |
+| Server | sle15-b |
+| 主要套件 | `apache2` |
+| YaST 管理模組 | `yast http-server` |
+| systemd Unit | `apache2.service` |
+| 通訊協定 | TCP |
+| 預設 Port | 80（HTTP）、443（HTTPS） |
+| 預設 DocumentRoot | `/srv/www/htdocs` |
+| Client 驗證指令 | `curl http://192.168.146.100/` |
+
+## 練習 11. TFTP：檔案傳輸伺服器
+
+| 項目 | 設定與成果 |
+|---|---|
+| 服務用途 | 簡易檔案傳輸、PXE 開機 |
+| Server | sle15-b |
+| 主要套件 | `tftp` |
+| YaST 管理模組 | `yast tftp-server` |
+| 啟動方式 | Socket Activation |
+| 通訊協定 | UDP |
+| 初始請求 Port | 69 |
+| TFTP 根目錄 | `/srv/tftpboot` |
+| 執行程序 | `/usr/sbin/in.tftpd` |
+| 執行使用者 | `tftp` |
+| Connection Tracking Helper | `nf_conntrack_tftp` |
+| Client 驗證指令 | `tftp 192.168.146.100 -c get hostname` |
+| 下載檔案 | `hostname`（8 bytes） |
+| 檔案內容 | `sle15-b` |
+
+## 練習 10. TELNET：遠端登入伺服器
+
+| 項目 | 設定與成果 |
+|---|---|
+| 服務用途 | 明文遠端終端連線 |
+| Server | sle15-b |
+| Server 套件 | `telnet-server` |
+| Client 套件 | `telnet` |
+| 套件版本 | 1.2-150000.3.6.1 |
+| systemd Unit | `telnet.socket`、`telnet@.service` |
+| 啟動方式 | Socket Activation |
+| 通訊協定 | TCP |
+| Port | 23 |
+| 監聽程序 | systemd（PID 1） |
+| Client 驗證指令 | `telnet 192.168.146.100` |
+| 最終服務狀態 | inactive |
+| 開機自動啟動 | disabled |
+
+--------------------------------------
+
+# 練習 8. Apache：Web Client／Server 架設
 
 ## 安裝套件並以YaST開啟HTTP Server
 
@@ -67,6 +131,17 @@
 ## Client 安裝 TELNET並驗證
 
 <img width="787" height="249" alt="image" src="https://github.com/user-attachments/assets/28b19654-b6f5-4524-82e6-b690a30b9b13" />
+
+## 停用 TELNET Server
+
+<img width="790" height="700" alt="image" src="https://github.com/user-attachments/assets/23c5531a-f098-4e51-ac84-ea43fc7848a7" />
+<img width="790" height="288" alt="image" src="https://github.com/user-attachments/assets/7008d16e-527d-4388-b647-5a91a572f878" />
+
+-------------------------------------------------------------
+
+# 練習 12. MUNGE：叢集信任 Client／Server 架設
+
+
 
 ---------------------------------------------------------------
 
